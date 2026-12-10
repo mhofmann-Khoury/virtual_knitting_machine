@@ -1,3 +1,4 @@
+from pathlib import Path
 from unittest import TestCase
 
 from virtual_knitting_machine.Knitting_Machine import Knitting_Machine
@@ -7,6 +8,9 @@ from virtual_knitting_machine.machine_components.yarn_management.Yarn_Carrier_Se
 from virtual_knitting_machine.visualizer.diagram_settings import Diagram_Settings
 from virtual_knitting_machine.visualizer.knitting_machine_state_visualizer import Knitting_Machine_State_Visualizer
 
+OUTPUT_DIR = Path(__file__).resolve().parent / "output"
+"""Directory inside tests/ where rendered svg files are written (git-ignored)."""
+
 
 class TestKnitting_Machine_State_Visualizer(TestCase):
 
@@ -14,13 +18,25 @@ class TestKnitting_Machine_State_Visualizer(TestCase):
         self.machine = Knitting_Machine()
         self.diagram_settings = Diagram_Settings()
 
+    @staticmethod
+    def output_path(file_name: str) -> str:
+        """
+        Args:
+            file_name (str): The name of the svg file to write.
+
+        Returns:
+            str: A path to the file inside tests/output, creating the directory if needed.
+        """
+        OUTPUT_DIR.mkdir(exist_ok=True)
+        return str(OUTPUT_DIR / file_name)
+
     def render_and_save(self, save_file: str = "test_diagram.svg"):
         """
         Renders the given visualizer and outputs to a svg file.
         Args:
-            save_file (str, optional): A path to a file to save the rendered svg file. Defaults to "test_diagram.svg".
+            save_file (str, optional): A path to a file to save the rendered svg file. Defaults to "test_diagram.svg". Relative names are written to tests/output.
         """
-        Knitting_Machine_State_Visualizer(self.machine, self.diagram_settings).save(save_file)
+        Knitting_Machine_State_Visualizer(self.machine, self.diagram_settings).save(self.output_path(save_file))
 
     def tuck_needles(
         self,
@@ -193,4 +209,4 @@ class TestKnitting_Machine_State_Visualizer(TestCase):
         self.tuck_needles(slice(2, 0, -1), is_front=True, carrier_id=3)
         snapshot = Knitting_Machine_Snapshot(self.machine)
         visualizer = Knitting_Machine_State_Visualizer(snapshot)
-        visualizer.save("test_snapshot.svg")
+        visualizer.save(self.output_path("test_snapshot.svg"))

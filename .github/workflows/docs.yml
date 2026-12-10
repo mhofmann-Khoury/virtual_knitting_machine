@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 env:
-  PYTHON_VERSION: "3.11"
-  POETRY_VERSION: "1.8.3"
+  PYTHON_VERSION: "3.12"
+  POETRY_VERSION: "2.5.3"
 
 permissions:
   contents: read
@@ -28,12 +28,10 @@ jobs:
 
     steps:
       - name: Check out code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ env.PYTHON_VERSION }}
 
@@ -44,64 +42,29 @@ jobs:
           virtualenvs-create: true
           virtualenvs-in-project: true
 
-      - name: Load cached dependencies
-        id: cached-poetry-dependencies
-        uses: actions/cache@v4
+      - name: Cache virtual environment
+        uses: actions/cache@v5
         with:
           path: .venv
-          key: venv-docs-ubuntu-${{ env.PYTHON_VERSION }}-${{ hashFiles('**/poetry.lock') }}
+          key: venv-docs-${{ runner.os }}-${{ env.PYTHON_VERSION }}-poetry${{ env.POETRY_VERSION }}-${{ hashFiles('poetry.lock') }}
 
-      - name: Install dependencies
-        if: steps.cached-poetry-dependencies.outputs.cache-hit != 'true'
-        run: poetry install --no-interaction --no-root --with docs
+      - name: Install project and docs dependencies
+        run: poetry install --no-interaction --with docs --extras visualizer
 
-      - name: Install project
-        run: poetry install --no-interaction
-
-      - name: Set up documentation environment
+      - name: Generate API documentation
         run: |
-          mkdir -p docs/source/_static
-          mkdir -p docs/source/api
+          mkdir -p docs/source/_static docs/source/api
           poetry run sphinx-apidoc -o docs/source/api src/virtual_knitting_machine/ --force --module-first --separate --no-toc
 
       - name: Build Sphinx documentation
-        run: |
-          poetry run sphinx-build -b html docs/source/ docs/build/html/ -W --keep-going
-          touch docs/build/html/.nojekyll
-          if [ ! -f "docs/build/html/404.html" ]; then
-            echo '<!DOCTYPE html>
-            <html>
-            <head>
-              <title>Page Not Found</title>
-              <meta http-equiv="refresh" content="0; url=/" />
-            </head>
-            <body>
-              <p>Redirecting to documentation home...</p>
-            </body>
-            </html>' > docs/build/html/404.html
-          fi
-
-      - name: Validate documentation
-        run: |
-          if [ ! -f "docs/build/html/index.html" ]; then
-            echo "❌ index.html not found in build output"
-            exit 1
-          fi
-          echo "✅ Documentation validation passed"
-          echo "📊 Total HTML files: $(find docs/build/html -name "*.html" | wc -l)"
-          echo "📊 Build size: $(du -sh docs/build/html)"
-
-      - name: Upload documentation artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: documentation-html
-          path: docs/build/html/
+        run: poetry run sphinx-build -b html docs/source/ docs/build/html/ -W --keep-going
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
+      # If deployment errors later indicate hidden files are required, set include-hidden-files: true.
       - name: Upload to GitHub Pages
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: docs/build/html/
 
@@ -120,8 +83,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
-
-      - name: Post deployment summary
-        run: |
-          echo "✅ Documentation deployed: ${{ steps.deployment.outputs.page_url }}"
+        uses: actions/deploy-pages@v5

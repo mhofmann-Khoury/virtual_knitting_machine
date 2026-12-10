@@ -27,7 +27,7 @@ class Needle_Bed_Snapshot(Needle_Bed_State[Machine_LoopT]):
             n_copy = Needle[Machine_LoopT](n.is_front, n.position, knitting_machine=self.knitting_machine)
             n_copy.held_loops.extend(n.held_loops)
             self._active_needles.append(n_copy)
-            self._loops_to_needles.update({l: n_copy for l in n.held_loops})
+            self._loops_to_needles.update(dict.fromkeys(n.held_loops, n_copy))
         self._active_needles_by_position: dict[int, Needle[Machine_LoopT]] = {n.position: n for n in self._active_needles}
 
         self._active_sliders: list[Slider_Needle[Machine_LoopT]] = []
@@ -35,7 +35,7 @@ class Needle_Bed_Snapshot(Needle_Bed_State[Machine_LoopT]):
             n_copy = Slider_Needle[Machine_LoopT](n.is_front, n.position, knitting_machine=self.knitting_machine)
             n_copy.held_loops.extend(n.held_loops)
             self._active_sliders.append(n_copy)
-            self._loops_to_needles.update({l: n_copy for l in n.held_loops})
+            self._loops_to_needles.update(dict.fromkeys(n.held_loops, n_copy))
         self._active_sliders_by_position: dict[int, Slider_Needle[Machine_LoopT]] = {n.position: n for n in self._active_sliders}
 
     @property

@@ -72,7 +72,7 @@ P = ParamSpec("P")
 R = TypeVar("R")
 
 
-def checked_operation(method: Callable[Concatenate[Any, P], R]) -> Callable[Concatenate[Any, P], R]:
+def checked_operation[**P, R](method: Callable[Concatenate[Any, P], R]) -> Callable[Concatenate[Any, P], R]:
     """
     Decorator for methods that check machines tate violations against a Knitting_Machine_Error_Policy.
     The violation_policy will be set to proceed after completion of the wrapped method, regardless of code ignored based on violations of the policy.

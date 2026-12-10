@@ -6,7 +6,7 @@ as well as a dataclass specification that defines all the parameters and constra
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Generic, TypeVar, cast
+from typing import Any, TypeVar, cast
 
 from virtual_knitting_machine.machine_constructed_knit_graph.Machine_Knit_Loop import Machine_Knit_Loop
 
@@ -85,7 +85,7 @@ Machine_LoopT = TypeVar("Machine_LoopT", bound=Machine_Knit_Loop)
 
 
 @dataclass(frozen=True)
-class Knitting_Machine_Specification(Generic[Machine_LoopT]):
+class Knitting_Machine_Specification[Machine_LoopT: Machine_Knit_Loop]:
     """The complete specification of a knitting machine including machine type, physical constraints, and operational parameters.
 
     This dataclass defines all the configurable parameters that determine machine capabilities,

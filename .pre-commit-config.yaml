@@ -6,7 +6,7 @@ repos:
   # BASIC FILE QUALITY AND FORMATTING CHECKS
   # ==========================================================================
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
@@ -25,7 +25,7 @@ repos:
   # IMPORT ORGANIZATION
   # ==========================================================================
   - repo: https://github.com/pycqa/isort
-    rev: 5.13.2
+    rev: 9.0.2
     hooks:
       - id: isort
         name: isort (import sorting)
@@ -35,7 +35,7 @@ repos:
   # CODE FORMATTING
   # ==========================================================================
   - repo: https://github.com/psf/black
-    rev: 26.3.1
+    rev: 26.12.0
     hooks:
       - id: black
         name: black (code formatting)
@@ -46,7 +46,7 @@ repos:
   # LINTING
   # ==========================================================================
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.7.4
+    rev: v0.17.6
     hooks:
       - id: ruff
         name: ruff (linting)
@@ -62,7 +62,8 @@ repos:
         entry: poetry run mypy
         language: system
         types: [python]
-        args: [-p, virtual_knitting_machine]
+        # --no-native-parser: ast_serialize 0.13.1 wheel links python3t.dll, which is missing on GIL builds of Python 3.15 (Windows). Remove once fixed upstream.
+        args: [--no-native-parser, --config-file=pyproject.toml, -p, virtual_knitting_machine]
         pass_filenames: false
         require_serial: true
 
@@ -70,7 +71,7 @@ repos:
 # PRE-COMMIT GLOBAL CONFIGURATION
 # =============================================================================
 default_install_hook_types: [pre-commit, pre-push]
-default_stages: [commit]
+default_stages: [pre-commit]
 fail_fast: false
 
 # =============================================================================
@@ -91,4 +92,6 @@ exclude: |
       docs/build/.*|
       htmlcov/.*|
       \.coverage.*|
+      \.claude/.*|
+      tests/.*
   )$

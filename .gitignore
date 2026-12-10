@@ -238,3 +238,12 @@ fabric.properties
 .idea/caches/build_file_checksums.ser
 
 .idea/*
+
+# Local Claude Code configuration (machine-specific, not for the public repo)
+.claude/
+.mcp.json
+CLAUDE.md
+CLAUDE.local.md
+
+# Rendered svg files from visualizer tests
+tests/output/

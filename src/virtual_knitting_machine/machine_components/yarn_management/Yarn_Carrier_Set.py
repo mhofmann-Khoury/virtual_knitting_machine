@@ -52,6 +52,32 @@ class Yarn_Carrier_Set(Sequence[int]):
         else:
             self._carrier_ids: list[int] = [int(carrier_ids)]
 
+    @property
+    def is_empty(self) -> bool:
+        """
+        Returns:
+            bool: True if the carrier set is empty, False otherwise.
+        """
+        return len(self._carrier_ids) == 0
+
+    @property
+    def carrier_ids(self) -> list[int]:
+        """Get the list of carrier IDs in this set.
+
+        Returns:
+            list[int]: The ID list of this carrier set.
+        """
+        return self._carrier_ids
+
+    @property
+    def many_carriers(self) -> bool:
+        """Check if this carrier set involves multiple carriers.
+
+        Returns:
+            bool: True if this carrier set involves multiple carriers, False if single carrier.
+        """
+        return len(self.carrier_ids) > 1
+
     def get_carriers(self, carrier_system: Yarn_Insertion_System_State) -> list[Yarn_Carrier_State]:
         """Get the actual carrier objects that correspond to the IDs in this carrier set.
 
@@ -80,30 +106,13 @@ class Yarn_Carrier_Set(Sequence[int]):
         for cid in self:
             carrier_system.position_carrier_at_needle(cid, needle, direction)
 
-    @property
-    def carrier_ids(self) -> list[int]:
-        """Get the list of carrier IDs in this set.
-
-        Returns:
-            list[int]: The ID list of this carrier set.
-        """
-        return self._carrier_ids
-
-    @property
-    def many_carriers(self) -> bool:
-        """Check if this carrier set involves multiple carriers.
-
-        Returns:
-            bool: True if this carrier set involves multiple carriers, False if single carrier.
-        """
-        return len(self.carrier_ids) > 1
-
     def __str__(self) -> str:
-        """Return string representation of the carrier set.
-
+        """
         Returns:
             str: String representation showing all carrier IDs separated by spaces.
         """
+        if self.is_empty:
+            return "Empty Carrier Set"
         carriers = str(self.carrier_ids[0])
         for cid in self.carrier_ids[1:]:
             carriers += f" {cid}"
@@ -115,7 +124,9 @@ class Yarn_Carrier_Set(Sequence[int]):
         Returns:
             int: Hash value based on single carrier ID or string representation for multiple carriers.
         """
-        if len(self.carrier_ids) == 1:
+        if self.is_empty:
+            return 0
+        elif len(self.carrier_ids) == 1:
             return self.carrier_ids[0]
         else:
             return hash(str(self))
