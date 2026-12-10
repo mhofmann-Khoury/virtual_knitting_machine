@@ -199,7 +199,7 @@ jobs:
 
     steps:
       - name: Download build artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: python-package-${{ needs.validate-release.outputs.version }}
           path: dist/
@@ -227,7 +227,7 @@ jobs:
 
     steps:
       - name: Download build artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: python-package-${{ needs.validate-release.outputs.version }}
           path: dist/
