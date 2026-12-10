@@ -155,9 +155,6 @@ class Triangle_Element(Polygon_Element):
     """
     Wrapper class for equilateral Triangle SVG elements.
     The triangle points downward and is oriented to its bottom index.
-
-    Attributes:
-        side_length (int): The length of each side of the equilateral triangle.
     """
 
     def __init__(
@@ -184,6 +181,7 @@ class Triangle_Element(Polygon_Element):
             stroke (str | float, optional): The color of the outline of the shape or the factor to darken the fill color by. Defaults to darkening the fill color by a factor of 0.7.
             **shape_kwargs (Any): Additional keyword arguments to pass to the shape.
         """
+        #: The length of each side of the equilateral triangle.
         self.side_length: float = side_length
         super().__init__(
             points=[(x, y), self.top_left_vertex, self.top_right_vertex],
@@ -231,10 +229,6 @@ class Triangle_Element(Polygon_Element):
 class Rect_Element(Visualizer_Shape):
     """
     Wrapper class for Rectangle SVG elements.
-
-    Attributes:
-        width (float): The width of the rectangle.
-        height (float): The height of the rectangle.
     """
 
     def __init__(
@@ -264,7 +258,9 @@ class Rect_Element(Visualizer_Shape):
             **shape_kwargs (Any): Additional keyword arguments to pass to the shape.
         """
         super().__init__(x, y, name, stroke_width, fill, stroke, **shape_kwargs)
+        #: The width of the rectangle in pixels.
         self.width: float = width
+        #: The height of the rectangle in pixels.
         self.height: float = height
 
     def _build_svg_element(self) -> Rect:
@@ -274,9 +270,6 @@ class Rect_Element(Visualizer_Shape):
 class Circle_Element(Visualizer_Shape):
     """
     Wrapper class for Circle SVG elements.
-
-    Attributes:
-        radius (int): The radius of the circle.
     """
 
     def __init__(
@@ -294,7 +287,7 @@ class Circle_Element(Visualizer_Shape):
         Initialize the Circle SVG element.
 
         Args:
-            radius (int): The radius of the circle in pixels.
+            radius (float): The radius of the circle in pixels.
             x (int): The x coordinate of the rectangle's top left corner.
             y (int): The y coordinate of the rectangle's top left corner.
             name (str): The name-id of the shape.
@@ -304,6 +297,7 @@ class Circle_Element(Visualizer_Shape):
             **shape_kwargs (Any): Additional keyword arguments to pass to the shape.
         """
         super().__init__(x, y, name, stroke_width, fill, stroke, **shape_kwargs)
+        #: The radius of the circle in pixels.
         self.radius: float = radius
 
     @property

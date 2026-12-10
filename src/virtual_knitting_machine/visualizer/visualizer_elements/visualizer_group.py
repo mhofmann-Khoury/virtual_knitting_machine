@@ -10,13 +10,11 @@ from virtual_knitting_machine.visualizer.visualizer_elements.visualizer_element 
 class Visualizer_Group(Visualizer_Element):
     """
     A wrapper for SVG Groups. The coordinate position of the group is used to set each of its children to a relative position.
-
-    Attributes:
-        children (set[Visualizer_Element]): A list of Visualizer_Element objects that are children of the group.
     """
 
     def __init__(self, x: float, y: float, name: str):
         super().__init__(x, y, name)
+        #: The visualizer elements contained in this group.
         self.children: list[Visualizer_Element] = []
 
     def _build_svg_element(self) -> Group:

@@ -11,17 +11,14 @@ from svgwrite.text import Text
 
 
 class Visualizer_Element:
-    """Super class for all visualizer element wrappers that support coordinate checking and transformation.
-
-    Attributes:
-        parent (Visualizer_Element | None): The optional parent element of this element used to find global coordinate position.
-    """
+    """Super class for all visualizer element wrappers that support coordinate checking and transformation."""
 
     def __init__(self, x: float, y: float, name: str, **element_kwargs: Any):
         self._svg_element: BaseElement | None = None
         self._x: float = x
         self._y: float = y
         self._name: str = name
+        #: The optional parent element used to determine this element's global coordinates.
         self.parent: Visualizer_Element | None = None
         self._element_kwargs: dict[str, Any] = element_kwargs
 

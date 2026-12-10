@@ -25,8 +25,6 @@ class Path_Element(Visualizer_Element):
 
     Attributes:
         _path_type (Path_Type): Type of path to form with this path element.
-        control_points (list[ControlPoint]): List of control points for this path element.
-        stroke (str): The color of the path line.
 
     """
 
@@ -63,7 +61,9 @@ class Path_Element(Visualizer_Element):
         self._end_x: float = end_x
         self._end_y: float = end_y
         self._path_type: Path_Type = path_type
+        #: The list of control points used to form this path's curve.
         self.control_points: list[tuple[float, float]] = [] if control_points is None else control_points
+        #: The color of the path line.
         self.stroke: str = stroke
         self.stroke_width: int = stroke_width
 
