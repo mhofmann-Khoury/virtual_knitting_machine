@@ -10,7 +10,7 @@ Northeastern University
 ~~~~~~~~~~~~~~~~~~~~~~~
 
 **ACT Lab (Accessible Creative Technologies Laboratory)**
-   The primary research group developing KnitScript and the broader knitting software ecosystem.
+   The primary research group developing virtual-knitting-machine, KnitScript and the broader knitting software ecosystem.
 
    - **Principal Investigator**: Dr. Megan Hofmann
    - **Research Focus**: Accessible design tools, creative technologies, human-computer interaction

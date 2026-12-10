@@ -1,26 +1,49 @@
 Installation
 ============
 
-This guide covers different methods for installing the virtual-knitting-machine package depending on your use case.
+Requirements
+------------
 
-📦 Standard Installation
-------------------------
+* Python 3.12 to 3.15 (3.14.1 is excluded because networkx does not support it)
+* `knit-graphs <https://pypi.org/project/knit-graphs/>`_ 0.2.0 or higher (installed automatically)
 
-From PyPI (Recommended)
-~~~~~~~~~~~~~~~~~~~~~~~
-
-The easiest way to install KnitScript is from PyPI using pip:
+Install from PyPI
+-----------------
 
 .. code-block:: bash
 
    pip install virtual-knitting-machine
 
-This installs the latest stable release with all required dependencies.
+Or with Poetry:
 
-From Test-PyPI (Development Versions)
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. code-block:: bash
 
-If you want to try unreleased features, you can install from Test-PyPI:
+   poetry add virtual-knitting-machine
+
+The SVG diagram tools in ``virtual_knitting_machine.visualizer`` need the optional ``visualizer`` extra (``svgwrite`` and ``webcolors``):
+
+.. code-block:: bash
+
+   pip install "virtual-knitting-machine[visualizer]"
+
+Or with Poetry:
+
+.. code-block:: bash
+
+   poetry add "virtual-knitting-machine[visualizer]"
+
+Verify the installation:
+
+.. code-block:: python
+
+   from importlib.metadata import version
+
+   print(version("virtual-knitting-machine"))
+
+Install from Test-PyPI
+----------------------
+
+To try unreleased versions, install from Test-PyPI:
 
 .. code-block:: bash
 
@@ -29,34 +52,25 @@ If you want to try unreleased features, you can install from Test-PyPI:
 .. note::
    Development versions may be unstable and are not recommended for production use.
 
-🛠️ Development Installation
+Development Installation
+------------------------
+
+.. code-block:: bash
+
+   git clone https://github.com/mhofmann-Khoury/virtual_knitting_machine.git
+   cd virtual_knitting_machine
+   poetry install --with dev,docs --extras visualizer
+   poetry run pre-commit install
+   poetry run pytest
+
+Building These Docs Locally
 ---------------------------
 
-From Source (Latest)
-~~~~~~~~~~~~~~~~~~~~
-
-To get the latest development version:
+The API pages are generated from docstrings and are not stored in git:
 
 .. code-block:: bash
 
-   git clone https://github.com/mhofmann-Khoury/virtual_knitting_machine.git
-   cd knit_script
-   pip install -e .
+   poetry run sphinx-apidoc -o docs/source/api src/virtual_knitting_machine/ --force --module-first --separate --no-toc
+   poetry run sphinx-build -b html docs/source/ docs/build/html/
 
-Development with All Dependencies
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-For contributing to development:
-
-.. code-block:: bash
-
-   git clone https://github.com/mhofmann-Khoury/virtual_knitting_machine.git
-   cd knit_script
-   pip install -e ".[dev]"
-   pre-commit install
-
-This installs:
-- All runtime dependencies
-- Development tools (mypy, pytest, etc.)
-- Documentation generation tools
-- Pre-commit hooks for code quality
+Open ``docs/build/html/index.html`` to view the result.

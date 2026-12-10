@@ -11,6 +11,8 @@ Additional details about the representation of these machines is available in ["
 ## Table of Contents
 - [Description](#description)
 - [Installation](#installation)
+- [Development](#development)
+- [Documentation](#documentation)
 - [Credits](#credits)
 - [License](#license)
 
@@ -19,6 +21,33 @@ Additional details about the representation of these machines is available in ["
 ```console
 pip install virtual-knitting-machine
 ```
+
+Or with Poetry:
+
+```console
+poetry add virtual-knitting-machine
+```
+
+Requires Python 3.12 through 3.15.
+
+To also install the optional SVG visualizer (`virtual_knitting_machine.visualizer`, which needs `svgwrite` and `webcolors`):
+
+```console
+pip install "virtual-knitting-machine[visualizer]"
+```
+
+## Development
+This project uses [Poetry](https://python-poetry.org/).
+
+```console
+poetry install --with dev,docs --extras visualizer
+poetry run pytest
+poetry run mypy -p virtual_knitting_machine
+poetry run pre-commit run --all-files
+```
+
+## Documentation
+Full documentation, including the API reference, is available at [mhofmann-khoury.github.io/virtual_knitting_machine](https://mhofmann-khoury.github.io/virtual_knitting_machine/).
 
 ## Credits
 The design of this knitting machine data structure was created for the KnitScript Programming language described in the ACM publication ["KnitScript: A Domain-Specific Scripting Language for Advanced Machine Knitting"](https://doi.org/10.1145/3586183.3606789).
